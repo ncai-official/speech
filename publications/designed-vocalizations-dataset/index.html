@@ -60,6 +60,37 @@
             font-weight: 500;
         }
 
+        .authors {
+            margin-top: 20px;
+            max-width: 900px;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #404040;
+        }
+
+        .authors sup {
+            color: var(--muted);
+            font-size: 0.65em;
+        }
+
+        .affiliations {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .affiliations sup {
+            font-size: 0.7em;
+        }
+
+        .emails {
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted-2);
+        }
+
         .badge {
             display: inline-flex;
             margin-top: 16px;
@@ -567,6 +598,17 @@
         <header class="header">
             <div class="eyebrow">Sound-Designed Human and Animal Voices for Non-human Voice Conversion</div>
             <h1>Designed Vocalizations Dataset</h1>
+            <div class="authors">
+                Seolhee Lee<sup>1</sup>, Minsu Kang<sup>1</sup>, Yangsun Lee<sup>1</sup>, Woosun Min<sup>1</sup>,
+                Choonghyeon Lee<sup>1</sup>, Namhyun Cho<sup>1,2</sup>
+            </div>
+            <div class="affiliations">
+                <sup>1</sup> NC AI Co., Ltd, Republic of Korea<br />
+                <sup>2</sup> Sogang University, Republic of Korea
+            </div>
+            <div class="emails">
+                {seolhee, mskang, yyslee0301, choonghyeon, cnh2769}@ncsoft.com, woosun1108@naver.com
+            </div>
             <div class="badge">Accepted to Interspeech 2026</div>
             <p class="lead">
                 Advances in AI-based voice conversion have enabled a wide range of media applications, including films,
