@@ -1,0 +1,378 @@
+<html>
+<meta charset="utf-8">
+
+<!-- Background theme -->
+<div id="background">
+    <div class="bg1"></div>
+    <div class="bg2"></div>
+    <img src="img/logo.svg" alt="ci_logo"><img>
+    <div class="bg3"></div>
+    <div class="bg4"></div>
+</div>
+
+<br>
+
+<div id="gvc_header" class="container">
+    <div>
+    <h4>HIERARCHICAL AND MULTI-SCALE VARIATIONAL AUTOENCODER <br>FOR DIVERSE AND NATURAL SPEECH SYNTHESIS</h4>
+    <h3 style="display:inline">Jae-Sung Bae, Jinhyeok Yang, Tae-Jun Bak, Young-Sun Joo, Hoon-Young Cho</h3>
+    <h3 style="font-size:1rem;">jaesungbae@ncsoft.com</h3></div>
+    <br>
+    <div style="text-align:justify; width: 70%;">
+    <h6>
+    <h5>Abstract</h5>
+        &nbsp;&nbsp;&nbsp;&nbsp;We propose a hierarchical and multi-scale variational auto-encoder-based text-to-speech (HiMuV-TTS) model
+        that first determines the global-scale prosody and then determines the local-scale prosody via conditioning on the global-scale
+        prosody and the learned text representation. In addition, we improve the quality
+        of speech by adopting the adversarial training technique. Experimental results verify that the proposed HiMuV-TTS
+        model can generate more diverse and natural speech as compared to TTS models with single-scale variational autoencoders.</h6></div>
+    <br>
+    <div id="toc_container" >
+    <h5>Contents</h5>
+    <ol type="A">
+        <div><a href="#sec1">1. Audio Samples for Model Comparison</a></div>
+        <div><a href="#sec2">2. Latent Representation of Each Scale of HiMuV-TTS Model</a></div>
+        <div><a href="#sec3">3. Additional Examples on Sampling</a></div>
+            <!-- <ol type="1">
+                <li><a href="#neurfps.kor">Neural Formant-Preserving Pitch Shift</a></li>
+                <li><a href="#fastpitch.kor">Improved TTS System with Pitch-Augmented Databases</a></li>
+            </ol> -->
+        <!-- <li><a href="#eng">Not yet (English) </a></li> -->
+
+    </ol>
+    </div>
+    <!-- <a href="#gvc_brief" class="waves-effect waves-light btn header-btn"><i></i> proposed neurFPS </a>
+    <a href="#gvc_demo" class="waves-effect waves-light btn header-btn"><i></i> improved FastPitch </a> -->
+</div>
+
+
+<head>
+  <title> Demo page of HiMuV-TTS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="../../images/nc.png">
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:100,300,400,700,900&display=swap&subset=korean"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+
+<script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript">
+$(document).ready( function() {
+
+$("#index").load("index.html");  // 추가 인클루드를 원할 경우 이런식으로 추가하면 된다
+
+});
+</script>
+
+<br>
+<body class="text-center">
+    <!-- <div id="index"></div> -->
+    <div id="sec1" class="container">
+      <a name="kss"><h3 style="color:black; font-weight: bold;"><br>1. Audio Samples for Model Comparison</br></h3></a>
+      <!-- <hr color="gray" size="1px"></hr> -->
+      <div style="text-align:justify; width: 100%;">
+        <h6>&nbsp;&nbsp;&nbsp;&nbsp;The VAE-based TTS models (GVAE, LVAE, and HiMuV-TTS) can generate speech in multiple ways via sampling. The &tau; is a temperature value multiplied to the</h6>
+        <h6>prior standard deviation. That is, the HiMuV-TTS (&tau;=0.0) model generates speech without sampling.</h6>
+      </div>
+      <table style = "table-layout: auto; width: 130%; table-layout: fixed;" >
+        <colgroup>
+        <col width="25%" />
+        <col width="15%" />
+        <col width="15%" />
+        <col width="15%" />
+        <col width="15%" />
+        <col width="15%" />
+        <col width="15%" />
+        <col width="15%" />
+        </colgroup>
+        <tr>
+            <td style="text-align: center; font-weight: bold; width:400px">Text</td>
+            <td style="text-align: center; font-weight: bold;">Ground Truth</td>
+            <td style="text-align: center; font-weight: bold;">FastPitch</td>
+            <td style="text-align: center; font-weight: bold;">GANSpeech</td>
+            <td style="text-align: center; font-weight: bold;">GVAE</td>
+            <td style="text-align: center; font-weight: bold;">LVAE</td>
+            <td style="text-align: center; font-weight: bold;">HiMuV-TTS (Ours)</td>
+            <td style="text-align: center; font-weight: bold;">HiMuV-TTS (&tau;=0.0) (Ours)</td>
+        </tr>
+        <tr>
+            <td style="width:400px">In another portion of the garden more clothing partly male and partly female was discovered. </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/19.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/14.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/20.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/16.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_gvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_gvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_gvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/17.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_lvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_lvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_lvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/15.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_25_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/18.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+            <td style="width:400px">The lifting had been so complete in this case that there was no trace of the print on the rifle itself when it was examined by latona. </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/58.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/56.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/61.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/62.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_gvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_gvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_gvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/56.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_lvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_lvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_lvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/59.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_3.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_79_4.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/57.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+            <td style="width:400px">However for the first time in five years the relief rolls have declined instead of increased during the winter months. </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/77.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/81.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/80.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/78.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_gvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_gvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_gvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/83.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_lvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_lvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_lvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/79.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_59_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/82.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+            <td style="width:400px">In reaching the conclusion that the shots came from the sixth floor southeast corner window of the depository building. </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/111.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/108.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/109.wav" type="audio/wav"></audio></td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/105.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_gvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_gvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_gvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/107.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_lvae_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_lvae_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_lvae_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;">
+              <audio style="width:150px;height:56px" controls=""><source src="ms/106.wav" type="audio/wav"></audio>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_1.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_2.wav" type="audio/wav"></audio><br>
+              <audio style="width:150px;height:56px" controls=""><source src="sample/sec1_83_3.wav" type="audio/wav"></audio><br>
+            </td>
+            <td style="text-align:center;"><audio style="width:150px;height:56px" controls=""><source src="ms/110.wav" type="audio/wav"></audio></td>
+        </tr>
+      </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+<br><br><br>
+
+<body class="text-center">
+    <!-- <div id="index"></div> -->
+    <div id="sec2" class="container">
+      <a name="kss"><h3 style="color:black; font-weight: bold;"><br>2. Latent Representation of Each Scale of HiMuV-TTS Model</br></h3></a>
+      <div style="text-align:justify; width: 100%;">
+        <h6>&nbsp;&nbsp;&nbsp;&nbsp;In the <b>HiMuV-TTS-G</b> model, the global-scale prosody embedding is sampled but the local-scale prosody embedding is fixed. Meanwhile, in the</h6>
+        <h6><b>HiMuV-TTS-L</b> model, the global-scale prosody embedding is fixed but the local-scale prosody embedding is sampled.</h6>
+      </div>
+      <table style = "table-layout: auto; width: 100%; table-layout: fixed;" >
+        <colgroup>
+        <col width="50%" />
+        <col width="25%" />
+        <col width="25%" />
+        </colgroup>
+        <tr>
+          <td style="text-align: center; font-weight: bold;">Text</td>
+          <td style="text-align: center; font-weight: bold;">HiMuV-TTS-G</td>
+          <td style="text-align: center; font-weight: bold;">HiMuV-TTS-L</td>
+        </tr>
+        <tr>
+          <td> All the allowances of food passed through his hands; he had the control of the poor box for chance charities. </td>
+          <td style="text-align:center;">
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_g_1.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_g_2.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_g_3.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_g_4.wav" type="audio/wav"></audio><br>
+          </td>
+          <td style="text-align:center;">
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_f_1.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_f_2.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_f_3.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_2_himuv_f_4.wav" type="audio/wav"></audio><br>
+          </td>
+        </tr>
+        <tr>
+          <td> They entered a stone cold room and were presently joined by the prisoner. </td>
+          <td style="text-align:center;">
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_g_1.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_g_2.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_g_3.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_g_4.wav" type="audio/wav"></audio><br>
+          </td>
+          <td style="text-align:center;">
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_f_1.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_f_2.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_f_3.wav" type="audio/wav"></audio><br>
+            <audio style="width:200px;height:56px" controls=""><source src="sample/sec2_16_himuv_f_4.wav" type="audio/wav"></audio><br>
+          </td>
+        </tr>
+      </table>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+<br><br><br>
+
+<body class="text-center">
+    <!-- <div id="index"></div> -->
+    <div id="sec3" class="container">
+      <a name="kss"><h3 style="color:black; font-weight: bold;"><br>3. Additional Examples on Sampling</br></h3></a>
+      <div style="text-align:justify; width: 100%;">
+        <h6>&nbsp;&nbsp;&nbsp;&nbsp;Here, several speech samples with diverse speaking styles generated with the proposed HiMuV-TTS model via sampling are shown.</h6>
+      </div>
+      <table>
+        <tr>
+          <td colspan="8"><b>Text:</b> They entered a stone cold room and were presently joined by the prisoner.</td>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px;"></td>
+          <td style="text-align:center; padding:1px;">Low</td>
+          <td style="text-align:center; padding:1px;">Middle</td>
+          <td style="text-align:center; padding:1px;">High</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Average Pitch</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_3.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Pitch Variance</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_var_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_var_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_pitch_var_3.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Speaking Speed</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_speed_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_speed_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px; padding:1px;" controls=""><source src="sample/sec3_1_speed_3_v2.wav" type="audio/wav"></audio></td>
+        </tr>
+      </table>
+      &nbsp;
+      <table>
+        <tr>
+          <td colspan="8"><b>Text:</b> All the allowances of food passed through his hands; he had the control of the poor box for chance charities.</td>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px;"></td>
+          <td style="text-align:center; padding:1px;">Low</td>
+          <td style="text-align:center; padding:1px;">Middle</td>
+          <td style="text-align:center; padding:1px;">High</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Average Pitch</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_3.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Pitch Variance</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_var_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_var_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_pitch_var_3.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:1px; font-weight: bold;">Speaking Speed</td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_speed_1.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_speed_2.wav" type="audio/wav"></audio></td>
+          <td style="text-align:center; padding:1px;"><audio style="width:200px;height:56px" controls=""><source src="sample/sec3_2_speed_3.wav" type="audio/wav"></audio></td>
+        </tr>
+      </table>
+
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+<br><br><br>
+
+<body class="text-center">
+    <!-- <div id="index"></div> -->
+    <div id="eng" class="container">
+
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+
+
+<!--
+<body class="text-center">
+
+
+<div id="index"></div>
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/script.js"></script>
+</body> -->
+</html>
