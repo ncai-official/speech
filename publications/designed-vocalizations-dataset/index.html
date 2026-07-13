@@ -40,7 +40,7 @@
         }
 
         .header {
-            padding-bottom: 64px;
+            padding-bottom: 40px;
         }
 
         .eyebrow {
@@ -111,15 +111,53 @@
             color: #525252;
         }
 
-        .notice {
-            margin-top: 24px;
-            padding: 12px 16px;
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 18px;
             border: 1px solid var(--line);
-            border-radius: 18px;
-            background: var(--panel-soft);
+            border-radius: 999px;
+            background: var(--text);
+            color: #fff;
             font-size: 14px;
-            line-height: 1.7;
-            color: #525252;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .link-btn.secondary {
+            background: #fff;
+            color: var(--text);
+        }
+
+        .link-btn svg,
+        .link-btn img {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .link-emoji {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            font-size: 16px;
+            line-height: 1;
         }
 
         section {
@@ -625,9 +663,12 @@
                 baseline
                 benchmark results for reproducible evaluation.
             </p>
-            <div class="notice">
-                The dataset is currently undergoing internal legal review at our company prior to public release.
-                <br />We plan to make it publicly available before the conference begins.
+            <div class="links">
+                <a class="link-btn" href="https://huggingface.co/datasets/NCSOFT/Designed-Vocalizations-Dataset"
+                    target="_blank" rel="noopener noreferrer">
+                    <span class="link-emoji">🤗</span>
+                    <span>Dataset on Hugging Face</span>
+                </a>
             </div>
         </header>
 
@@ -734,77 +775,92 @@
             <div class="section-title">
                 <div class="section-index">02</div>
                 <h2>Dataset structure</h2>
-                <div class="section-body">A compact reference for how the released dataset is organized on disk and what
-                    metadata fields are provided.</div>
+                <div class="section-body">A compact reference for how the released dataset is organized on the Hugging
+                    Face Hub and what columns are provided.</div>
             </div>
 
             <div class="structure-grid">
                 <div class="panel structure-card">
-                    <div class="structure-label">Directory structure</div>
-                    <pre><code>DesignedVocalizationsDataset/
+                    <div class="structure-label">Repository layout</div>
+                    <pre><code>Designed-Vocalizations-Dataset/
   README.md
-  LICENSE
+  LICENSE.md
+  NOTICE
+
+  data/
+    raw/       train-*.parquet · test-*.parquet
+    designed/  train-*.parquet · test-*.parquet
 
   metadata/
-    info/
-      source_info.csv
-      preset_info.csv
-      preset_chains.csv
-    splits/
-      train_files.csv
-      test_pairs.json
-
-  audio/
-    train/raw/
-    train/designed/
-    test/source/
-    test/reference/</code></pre>
+    preset_info.csv
+    preset_chains.json
+    test_pairs.csv</code></pre>
                 </div>
 
                 <div class="stack">
                     <div class="panel structure-card">
-                        <div class="structure-label">Audio files</div>
+                        <div class="structure-label">Format</div>
                         <div class="stack" style="margin-top: 16px; gap: 12px;">
-                            <div class="pill-card">44.1 kHz · 16-bit WAV</div>
-                            <div class="pill-card">train/raw and train/designed audio for non-parallel learning</div>
-                            <div class="pill-card">test/source and test/reference for source-reference evaluation</div>
+                            <div class="pill-card">Configs — <strong>raw</strong> (sources) ·
+                                <strong>designed</strong> (effect-processed)</div>
+                            <div class="pill-card">Splits — <strong>train</strong> · <strong>test</strong>, in each
+                                config</div>
+                            <div class="pill-card">44.1 kHz · 16-bit mono WAV, embedded in Parquet</div>
+                            <div class="pill-card">Load with <code>datasets</code>:
+                                <code>load_dataset(repo, config, split)</code></div>
                         </div>
                     </div>
 
                     <div class="panel structure-card">
-                        <div class="structure-label">Metadata schema</div>
+                        <div class="structure-label">Columns</div>
+                        <div class="section-body" style="margin-top: 12px;">Every row has <strong>audio</strong> (the
+                            clip) and <strong>file_path</strong> (stable identifier). Additional columns per config:</div>
                         <div class="schema">
                             <div class="schema-row schema-head">
-                                <div>Field</div>
+                                <div>raw</div>
                                 <div>Description</div>
                             </div>
                             <div class="schema-row">
-                                <div class="schema-key">audio_id</div>
-                                <div>Unique item identifier</div>
-                            </div>
-                            <div class="schema-row">
-                                <div class="schema-key">file_path</div>
-                                <div>Relative path to the audio file</div>
-                            </div>
-                            <div class="schema-row">
-                                <div class="schema-key">split</div>
-                                <div>train or test</div>
-                            </div>
-                            <div class="schema-row">
                                 <div class="schema-key">source_type</div>
-                                <div>speech, interjection, animal, or vocal mimicry</div>
+                                <div>speech, animal, interjection, monster_mimic, …</div>
                             </div>
                             <div class="schema-row">
-                                <div class="schema-key">preset_id</div>
-                                <div>Preset condition identifier</div>
+                                <div class="schema-key">origin</div>
+                                <div>vctk, hifitts, or freesound</div>
                             </div>
                             <div class="schema-row">
                                 <div class="schema-key">duration</div>
                                 <div>Clip duration in seconds</div>
                             </div>
                             <div class="schema-row">
-                                <div class="schema-key">tags</div>
-                                <div>Optional descriptive tags and notes</div>
+                                <div class="schema-key">license</div>
+                                <div>CC0 1.0, CC BY 3.0, or CC BY 4.0</div>
+                            </div>
+                            <div class="schema-row">
+                                <div class="schema-key">attribution_required</div>
+                                <div>yes / no</div>
+                            </div>
+                            <div class="schema-row">
+                                <div class="schema-key">freesound_*</div>
+                                <div>title, uploader, url, tags (Freesound provenance)</div>
+                            </div>
+                            <div class="schema-row">
+                                <div class="schema-key">seen_in_train</div>
+                                <div>yes if the timbre was seen in training</div>
+                            </div>
+                        </div>
+                        <div class="schema" style="margin-top: 12px;">
+                            <div class="schema-row schema-head">
+                                <div>designed</div>
+                                <div>Description</div>
+                            </div>
+                            <div class="schema-row">
+                                <div class="schema-key">preset</div>
+                                <div>Preset applied (details in preset_info.csv)</div>
+                            </div>
+                            <div class="schema-row">
+                                <div class="schema-key">source</div>
+                                <div>file_path of the originating / paired raw clip</div>
                             </div>
                         </div>
                     </div>
